@@ -1,0 +1,16 @@
+DML1
+FINGERPRINT
+{
+ NAME -8 "Creature"
+ NAME -3665 "M-KnockedOut"
+}
+#script "Squirrel"
+CreateArch "MetaProperty" "M-VIPBonkRecovery"
+{
+ +ObjProp "Scripts"
+ {
+  "Script 0" "VIPBonkRecovery"
+  "Don't Inherit" FALSE
+ }
+}
++MetaProp "Creature" "M-VIPBonkRecovery"
