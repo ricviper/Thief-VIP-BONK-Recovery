@@ -1,47 +1,63 @@
-# VIP BONK Recovery
+# VIP Knockout Recovery (VKR)
 
-**No BONK lasts forever.**
+You knock out a guard, hide his body in a dark corner and continue exploring. When you return, the body is gone. Somewhere nearby, the guard is back on patrol.
 
-A gameplay mod for **Thief: The Dark Project Remastered** by Thief VIP Studio / Conselho dos Guardioes.
+A standalone gameplay mod for **Thief: The Dark Project Remastered** by Ric Viper / Thief VIP Studio / Conselho dos Guardiões.
 
-The blackjack is no longer a permanent solution. Enemies that were awake and enter a genuine native knockout from a BONK can regain consciousness, investigate their surroundings and resume their original behavior. If Garrett is carrying a recovering body, a warning groan precedes a forced drop.
+## v0.2.0 Beta — Normal and Hardcore
 
-## Features
+Eligible unconscious NPCs can recover after randomized intervals. They give a native audible warning where compatible voice samples exist, can break free from Garrett's shoulder, investigate their surroundings and resume their original behavior. Choose **only one** edition per campaign:
 
-- Random recovery delay of 3–7 minutes after the native KO is confirmed.
-- Native blackjack knockout detection; no artificial vulnerabilities added.
-- Gas knockouts, sleeping victims, dead actors and pre-existing unconscious actors are excluded.
-- Original game voice samples for the warning, selected using the actor's voice bank.
-- Native creature anatomy and behavior preserved where supported.
-- No VIP Bridge dependency. Use only one version of the recovery mod at a time.
+| Edition | Ordinary eligible blackjack knockouts | Eligible thrown-object knockouts with VIP Physical Impact |
+| --- | --- | --- |
+| Normal | 3–7 minutes | 30–90 seconds |
+| Hardcore | 1–3 minutes | 15–45 seconds |
+
+Warning, settling and recovery may add to the actual wake-up time. NPCs knocked out while already asleep, gas knockouts, confirmed gravity-based knockouts from dropped crates or sandbags when using Impact, pre-existing/scripted unconscious actors and dead actors do not automatically recover. Native resistance and mission-specific rules are respected. Gas mines are intended to remain permanent.
+
+VIP Physical Impact and Recovery are independent mods. With both enabled, qualifying thrown-object knockouts are classified so they recover sooner. A physical impact is not automatically a knockout.
 
 ## Installation
 
-1. Download the KPF from [Releases](https://github.com/ricviper/Thief-VIP-BONK-Recovery/releases).
-2. Place it in the Remastered game's mods directory.
-3. Enable it in the game's mod menu or [VIP Mod Manager](https://github.com/ricviper/Thief-VIP-Mod-Manager).
-4. Start a fresh mission for testing. Do not enable older lab builds or other knockout recovery mods simultaneously.
+1. Choose either Normal or Hardcore from the [Releases](https://github.com/ricviper/Thief-VIP-BONK-Recovery/releases) page.
+2. Extract the matching `VIP_KO_Normal.kpf` or `VIP_KO_Hardcore.kpf` into the Remastered game's `mods` directory.
+3. Enable only one edition using Extras > Mods or [VIP Mod Manager](https://github.com/ricviper/Thief-VIP-Mod-Manager) (normal priority). Disable previous Recovery test builds, the TTmurda Edition and any other concurrent edition.
+4. Keep a backup of older saves and start a fresh mission. Existing scheduled recovery times in saves may retain their prior timing.
 
-To uninstall, disable the mod and start a fresh mission. Keep backup saves made before installing the beta.
+To uninstall, disable Recovery and start a fresh mission.
 
-## Public beta — known limitations
+## Public beta — compatibility
 
-The underlying 15-second development build was tested in the original campaign and fan missions including The Black Parade and Endless Rain. Human guards, civilians, Hammerites, mages, ApeBeasts and BugBeasts have demonstrated recovery in development tests. Not every NPC, creature, mission, platform or scripted encounter has been tested. The release uses the intended 3–7 minute interval; that full-duration variant has not yet completed gameplay validation.
+Development was tested on Windows/Steam in the original campaign, The Black Parade and Endless Rain. Human guards, civilians, Hammerites, mages, ApeBeasts and BugBeasts have demonstrated recovery in development tests. Not every NPC, creature, mission, platform or scripted encounter has been tested; the initial short-timer development tests should not be read as exhaustive duration-mode validation.
 
-Actors with grouped voice banks receive a stable compatible variant; the exact engine-selected individual voice is not always known. Unknown custom voices remain silent. Creature audio audibility may vary. A native knockout is mandatory; this mod does not make Burricks or other resistant creatures blackjackable. Scripted missions and other AI/KO mods may conflict. Steam was used for development; other distributions and Linux/Steam Deck require community testing.
+Grouped voice banks use a stable compatible sample; the exact engine-selected individual voice is not always known. Unknown custom voices can remain silent. Native knockout resistance, including resistant creatures, is preserved. Other AI/KO mods may conflict. Other distributions and Linux/Steam Deck are not certified.
+
+## Source and downloads
+
+- [Normal source](editions/normal/) and [Hardcore source](editions/hardcore/): exact contents of the publicly released KPF files, including their original installation notes.
+- The root-level source files retain the original public v0.1.0 development version for reference. Use the edition-specific source folders for v0.2.0.
+- [SHA-256 checksums](SHA256SUMS-v0.2.0-beta.txt) for the two ZIP downloads.
+- [Nexus Mods](https://www.nexusmods.com/thiefthedarkprojectremastered/mods/39) · [ModDB](https://www.moddb.com/mods/vip-knockout-recovery).
+- For classic Thief Gold/NewDark, use the separate [Gold releases](https://github.com/ricviper/Thief-VIP-Gold-Mods/releases). Those packages and installation steps differ from the Remastered KPFs.
 
 ## Report a bug
 
-Please open an [issue](https://github.com/ricviper/Thief-VIP-BONK-Recovery/issues/new/choose). Reports in English or Portuguese are welcome.
+Feedback from players and FM authors in English or Portuguese is welcome. Please open an [issue](https://github.com/ricviper/Thief-VIP-BONK-Recovery/issues/new/choose) with the game/mod version, campaign and mission, actor type, whether it was awake, knockout method, whether the body was carried, behavior and reproduction steps. Relevant `[VBR062]` log excerpts in `kexengine.log` are helpful; remove personal details and unrelated logs. On Windows the log is under Saved Games/Nightdive Studios/Thief Remastered.
 
-Include the game and mod versions, campaign and mission, actor type, whether it was awake, knockout method, whether the body was carried, what happened, and the steps to reproduce. A relevant excerpt of kexengine.log containing [VBR054] lines is particularly helpful. On Windows, look under Saved Games/Nightdive Studios/Thief Remastered. Remove personal information and unrelated logs before uploading. Screenshots or short clips are optional.
+## Português (Brasil)
 
-## Portugues (Brasil)
+O Blackjack deixa de ser uma solução permanente. NPCs elegíveis podem recuperar a consciência, avisar com vozes originais e investigar antes de retornar ao comportamento nativo.
 
-O blackjack deixa de ser uma solucao permanente. NPCs acordados que sofrem um nocaute nativo por BONK podem se recuperar apos 3–7 minutos. Nocautes por gas, vitimas adormecidas e mortos permanecem excluidos. O mod nao cria vulnerabilidades novas.
+- Normal: 3–7 minutos para nocautes comuns elegíveis, 30–90 segundos para nocautes por objetos arremessados elegíveis com o Impact.
+- Hardcore: 1–3 minutos para nocautes comuns elegíveis, 15–45 segundos com o Impact.
+- Nocautes por gás, vítimas já adormecidas e nocautes confirmados por gravidade de caixotes ou sacos de areia continuam sem recuperação automática; também são excluídos personagens já inconscientes, mortos e casos roteirizados.
 
-Instale o KPF na pasta mods do Remastered e ative-o pelo menu do jogo ou VMM. Inicie uma missao nova e mantenha um backup dos saves. Nao combine versoes do Recovery.
+Instale somente UM KPF na pasta mods do Remastered, ative em Extras > Mods ou VMM, mantenha backups dos saves e prefira iniciar uma missão nova. Não combine edições ou builds anteriores.
 
-Esta e uma beta publica. Relate falhas em [Issues](https://github.com/ricviper/Thief-VIP-BONK-Recovery/issues), incluindo campanha, missao, NPC, passos para reproduzir e trecho relevante do log [VBR054], sem dados pessoais.
+Esta é uma beta pública. Relate falhas em [Issues](https://github.com/ricviper/Thief-VIP-BONK-Recovery/issues).
 
-[Conselho dos Guardioes](https://conselhodosguardioes.com.br/)
+## Development and AI disclosure
+
+Ric Viper directed gameplay design, functionality, hands-on testing, validation and release decisions. ChatGPT generated/refined Squirrel code and assisted documentation and listings. Original game mechanics and voice samples are used; no AI-generated voices.
+
+Ric Viper — Thief VIP Studio / [Conselho dos Guardiões](https://conselhodosguardioes.com.br/)
